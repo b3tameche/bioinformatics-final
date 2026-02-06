@@ -54,7 +54,7 @@ This one is also connected to the previous optimization about hash joins. Instea
 DIAMOND also benefits from vectorizing the sequences and performing some operations on them in parallel using SIMD instructions from CPU. For example, some it can compare amino acids and compute alignment score between query kmer and 32 different kmers from database sequences.
 
 # Methodology
-Since running the complete and fully fledged benchmarks with an aim to demonstrate the robustness of DIAMOND, a good amount of data is needed. Even DIAMOND team states that query and reference datasets should be big enough to actually see those peformance benefits. Therefore, I decided to use single query as a query dataset and ran both tools against it. Here are the actual results produced by `benchmark.sh`:
+Since running the complete and fully fledged benchmarks with an aim to demonstrate the robustness of DIAMOND, a good amount of data is needed. Even DIAMOND team states that query and reference datasets should be big enough to actually see those peformance benefits. Therefore, I decided to use single query as a query dataset and ran both tools against it. Here are the actual results produced by `benchmark_simple.sh`:
 
 ```sh
 Running BLASTP...
@@ -92,13 +92,21 @@ DIAMOND-only targets:         60
 
 We can clearly see that 1043 out of 1053 targets were common between them, plus 60 different targets that DIAMOND was able to identify but BLATS omitted.
 
+Additionaly, I wrote a script to randomly select specified (265) number of samples from human proteome and run restricted diamond (only 10 targets allowed) command on them. Sample benchmarking results are here and can be also replicated via running entire pipeline.
+
+```sh
+
+```
+
 # Implementation, How to Run
 The project is implemented as a simple bash scripts for different purposes:
 
 `fetch_sequence.sh` - fetches SwissProt proteome from UniProt public database, `/data/swissprot.fasta` is an artifact.
 `create_dbs.sh` - creates database files both for BLASTP and DIAMOND, using artifact produced in the previous step.
-`benchmark.sh` - contains necessary commands to run both BLASTP and DIAMOND on existing single-sequence `query.fasta` file.
-`pipeline.sh` - wrapper around the above 3, runs all of them sequentially.
+`benchmark_simple.sh` - contains necessary commands to run both BLASTP and DIAMOND on existing single-sequence `query.fasta` file.
+`benchmark_diamond.sh` - contains necessary commands to run  DIAMOND on specified number of random samples fasta file.
+`select_queries.py` - randomly selects specified number of samples from human proteome.
+`pipeline.sh` - wrapper around the above, runs all of them sequentially except simple benchmark.
 
 Usually, you would just run `chmod +x pipeline.sh && ./pipeline.sh` from project directory.
 

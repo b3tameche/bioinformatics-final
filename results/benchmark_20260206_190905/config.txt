@@ -1,0 +1,9 @@
+Benchmark Configuration
+=======================
+Date: Fri Feb  6 07:09:05 PM +04 2026
+N_QUERIES: 265
+N_ITERATIONS: 10
+SENSITIVITY: --ultra-sensitive
+Query file: data/query_sample_265.fasta
+Database: db/swissprot_db_diamond.dmnd
+DIAMOND version: diamond version 2.1.10
