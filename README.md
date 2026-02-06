@@ -95,7 +95,27 @@ We can clearly see that 1043 out of 1053 targets were common between them, plus 
 Additionaly, I wrote a script to randomly select specified (265) number of samples from human proteome and run restricted diamond (only 10 targets allowed) command on them. Sample benchmarking results are here and can be also replicated via running entire pipeline.
 
 ```sh
+DIAMOND Benchmark Summary
+==================================================
 
+Configuration:
+  Queries: 265
+  Iterations: 10
+  Sensitivity: --ultra-sensitive
+
+Timing Statistics (seconds):
+  Mean:   38.859
+  Median: 39.562
+  StdDev: 1.759
+  Min:    34.947
+  Max:    40.540
+
+Alignment Statistics:
+  Mean alignments per run: 2296.0
+  Mean queries with hits:  265.0
+  Hit rate: 100.0%
+
+Individual run times (s): 34.947, 36.404, 38.918, 39.819, 39.580, 39.788, 39.543, 40.540, 39.433, 39.620
 ```
 
 # Implementation, How to Run
